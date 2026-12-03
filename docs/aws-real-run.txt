@@ -1,0 +1,40 @@
+=== REAL AWS RUN: nextwork-connect-amazon-lex-with-lambda  2026-12-02 21:40 CST  region us-east-1 ===
+[21:40:09] created IAM role NW-LexRole-1b2851 (Lex runtime role)
+[21:40:23] created Lambda BankingBotEnglish-1b2851 (python3.12) from lambda/lambda_function.py
+[21:40:34] created Lex V2 bot BankerBot-1b2851 (LS7FTSFY7N)
+  slot type accountType: 3 values
+  intent WelcomeIntent: 7 utterances, slots=[]
+  intent FallbackIntent: custom closing response
+  intent CheckBalance: 7 utterances, slots=['dateOfBirth', 'accountType'], Lambda fulfillment
+[21:40:39] building locale en_US ...
+[21:41:13] locale built
+[21:41:13] TestBotAlias now calls the Lambda for fulfillment
+
+=== Conversation with the REAL bot (lexv2-runtime recognize-text, TestBotAlias) ===
+--- new session
+you> Hi
+bot> Hey there, I'm BankerBot! I can check your balance or move money. What do you need?   [intent=WelcomeIntent state=Fulfilled]
+--- new session
+you> Check my account balance
+bot> For verification purposes, what is your date of birth?   [intent=CheckBalance state=InProgress]
+you> 1990-04-21
+bot> What type of account would you like to check?   [intent=CheckBalance state=InProgress]
+you> savings
+bot> Thank you. The balance on your Savings account is $547.88 dollars.   [intent=CheckBalance state=Fulfilled]
+--- new session
+you> What is the balance in my visa account?
+bot> For verification purposes, what is your date of birth?   [intent=CheckBalance state=InProgress]
+you> April 21 1990
+bot> Thank you. The balance on your Credit account is $443.12 dollars.   [intent=CheckBalance state=Fulfilled]
+--- new session
+you> what is the weather on Mars
+bot> Sorry, I am having trouble understanding. Can you describe what you'd like to do in a few words? I can help you find your account balance, transfer funds and make a payment.   [intent=FallbackIntent state=Fulfilled]
+
+=== TEARDOWN 21:41:23 ===
+deleted Lex bot LS7FTSFY7N
+deleted Lambda BankingBotEnglish-1b2851
+deleted IAM role NW-LexFnRole-1b2851
+deleted IAM role NW-LexRole-1b2851
+bots left in account: none
+lambdas left: none
+=== teardown verified 21:41:26 ===
